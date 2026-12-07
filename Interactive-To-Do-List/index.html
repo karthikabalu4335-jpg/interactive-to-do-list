@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6658e8">
+  <title>Interactive To-Do List with LocalStorage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Interactive To-Do List home">
+        <span class="brand-mark">✓</span><span>Interactive To-Do List</span>
+      </a>
+      <span class="local-badge"><span class="status-dot"></span> Saved on this device</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+      <h1>Make today <span>count.</span></h1>
+      <p class="hero-copy">A little progress each day adds up to big results.</p>
+    </section>
+
+    <section class="task-panel" aria-label="To-do list">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">MY TASKS</p>
+          <h2>Stay on track</h2>
+        </div>
+        <div class="date-chip" id="todayDate"></div>
+      </div>
+
+      <form id="taskForm" class="task-form">
+        <label class="sr-only" for="taskInput">Enter a task</label>
+        <input id="taskInput" type="text" maxlength="120" placeholder="What needs to get done?" autocomplete="off">
+        <button type="submit" class="add-button"><span aria-hidden="true">＋</span> Add task</button>
+      </form>
+      <p class="form-hint">Press <kbd>Enter</kbd> to add a task</p>
+
+      <div class="stats-row" aria-live="polite">
+        <div class="stat"><strong id="totalCount">0</strong><span>Total tasks</span></div>
+        <div class="stat"><strong id="activeCount">0</strong><span>To do</span></div>
+        <div class="stat"><strong id="completedCount">0</strong><span>Completed</span></div>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-label"><span>Daily progress</span><strong id="progressText">0%</strong></div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      </div>
+
+      <div class="list-toolbar">
+        <div class="filter-tabs" role="group" aria-label="Filter tasks">
+          <button class="filter-button active" type="button" data-filter="all">All</button>
+          <button class="filter-button" type="button" data-filter="active">To do</button>
+          <button class="filter-button" type="button" data-filter="completed">Completed</button>
+        </div>
+        <button id="clearCompleted" class="clear-button" type="button">Clear completed</button>
+      </div>
+
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">✦</div>
+        <h3>Nothing on your list yet</h3>
+        <p>Add your first task above and make it happen.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Simple plans. Meaningful progress.</span>
+      <span>Interactive To-Do List <span aria-hidden="true">·</span> Built with JavaScript</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
